@@ -9,8 +9,9 @@ Pelvis channels contain OpenSim tilt, list and rotation in degrees, in that orde
 48–50 and 51–53. Step 6 centres each angle over its gait cycle. A channel is valid only when
 all its samples are finite. The accompanying metadata identifies this representation as
 `opensim_angles_deg`. Training and evaluation must use the same representation as the data
-and checkpoint; the released checkpoints use `legacy_translations_m` and cannot be used
-to reproduce the reported results with these angular BMClab arrays.
+and the checkpoint. The released checkpoints were trained with pelvis translations in these
+channels (`legacy_translations_m`), and the reported Parkinson results correspond to that
+representation. These angular arrays need a checkpoint trained with `opensim_angles_deg`.
 
 | Step | Script | Writes |
 |---|---|---|

@@ -2,11 +2,11 @@
 
 Run from the repository root after building the arrays and tables described below. These are the commands that produced the released checkpoints, with their normalisation constants (`data/zstats/global_zstats.json`). The released checkpoints are the ones reported in the manuscript. Training uses `cudnn.benchmark`, mixed precision and seed 42, so a new run of the same commands gives a statistically equivalent model, not a bit-identical one. For a new training experiment, fit `data/zstats/global_zstats_stage1_only.json` on your Stage-1 training split (`data/prepare/fit_stage1_zstats.py`) and use that one file in both stages and at evaluation (`PATHOGAIT_ZSTATS`).
 
-BMClab arrays produced by the preparation pipeline use `opensim_angles_deg`. Select that
-pelvis representation for a new fine-tuning run and its evaluation. The representation is
-stored in the checkpoint and checked against the array metadata. Released checkpoints use
-`legacy_translations_m`; their reported performance does not describe a model retrained
-with angular BMClab pelvis inputs.
+BMClab arrays produced by the preparation pipeline store pelvis angles (`opensim_angles_deg`).
+Select that pelvis representation for a new fine-tuning run and its evaluation. The
+representation is stored in the checkpoint and checked against the array metadata. The
+released checkpoints were trained with pelvis translations in the BMClab pelvis channels
+(`legacy_translations_m`), and the reported Parkinson results correspond to that representation.
 
 Stage 1, pretraining on healthy gait:
 
@@ -64,7 +64,7 @@ Each entry is `[source, stem]`, where `source` is one of the twelve source names
 {"cv5": [{"fold": 0, "train": [["cp", "<stem>"], ["vdk_stroke", "<stem>"]], "val": [["normal", "<stem>"], ["bmclab_pd", "<stem>"]]}]}
 ```
 
-Parkinson recordings are `<subject>_on` and `<subject>_off`; both states of one subject are kept in the same fold.
+Parkinson recordings are `<subject>_on` and `<subject>_off`. Each recording is a separate entry and a separate evaluation unit. Folds were split at the recording level, and the two medication states of one subject were not grouped when assigning folds. Confidence intervals resample participants and keep both states of one participant together (`scripts/lib/patient_statistics.py`).
 
 `data/metadata/per_subject_severity.json`, the conditioning labels:
 
